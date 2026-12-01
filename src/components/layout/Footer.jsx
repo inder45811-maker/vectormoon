@@ -6,6 +6,10 @@ const nav = [
   { to: '/services/', label: 'Services' },
   { to: '/ai/', label: 'AI automation' },
   { to: '/ai/scorecard/', label: 'AI scorecard' },
+  { to: '/ai-receptionist/', label: 'AI receptionist' },
+  { to: '/web-design-for-plumbers/', label: 'Web design for plumbers' },
+  { to: '/web-design-for-electricians/', label: 'Web design for electricians' },
+  { to: '/web-design-for-builders/', label: 'Web design for builders' },
   { to: '/web-design-coventry/', label: 'Web Design Coventry' },
   { to: '/web-design-birmingham/', label: 'Web Design Birmingham' },
   { to: '/web-design-stratford-upon-avon/', label: 'Web Design Stratford-upon-Avon' },
@@ -30,8 +34,8 @@ export default function Footer() {
               <span className="gradient-text">Moon</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-text-secondary">
-              High-end web design studio based in Coventry. Modern sites for UK local businesses
-              that need enquiries — not just a pretty template.
+              Websites for UK trades and local businesses, from £79 a month with nothing upfront,
+              plus an AI receptionist that can answer the calls you miss.
             </p>
             <p className="mt-4 text-xs uppercase tracking-[0.2em] text-cyan/80">
               Coventry · West Midlands · UK

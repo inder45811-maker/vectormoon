@@ -9,6 +9,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { projects } from '../src/data/projects.js'
 import { locations } from '../src/data/locations.js'
+import { trades } from '../src/data/trades.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dist = path.join(__dirname, '..', 'dist')
@@ -21,6 +22,8 @@ const routes = [
   '/services',
   '/ai',
   '/ai/scorecard',
+  '/ai-receptionist',
+  ...trades.map((tr) => `/web-design-for-${tr.slug}`),
   ...locations.map((l) => `/web-design-${l.slug}`),
   '/pricing',
   '/contact',

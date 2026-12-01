@@ -41,11 +41,11 @@ const html = `<!doctype html>
     <span class="badge">Coventry · West Midlands · UK</span>
     <div>
       <div class="headline">High-end web design that <span class="grad">wins you work</span></div>
-      <div class="sub">Modern, high-converting websites for UK local businesses. Real client work. Packages from £799. Free strategy call.</div>
+      <div class="sub">Phone-first websites for UK trades and local businesses. From £79 a month, or pay once from £799. Free mockup first.</div>
     </div>
     <div class="foot">
       <span class="brand">Vector<span class="grad2">Moon</span></span>
-      <span class="cta">Packages from £799</span>
+      <span class="cta">From £79 a month</span>
       <span class="url">vectormoon.co.uk</span>
     </div>
   </div>

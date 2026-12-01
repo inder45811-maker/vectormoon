@@ -4,7 +4,7 @@ import PageHero from '../components/ui/PageHero'
 import DeviceFrame from '../components/ui/DeviceFrame'
 import Testimonials from '../components/Testimonials'
 import { projects } from '../data/projects'
-import { plans, careDisclosure } from '../data/pricing'
+import { subscriptionPlans, plans, subscriptionDisclosure } from '../data/pricing'
 import { pageSeo, businessJsonLd } from '../data/seo'
 import { getLocation, countyRegion } from '../data/locations'
 
@@ -57,7 +57,7 @@ export default function LocationPage({ slug }) {
         title={loc.heroTitle}
         highlight={loc.highlight}
         subtitle={loc.subtitle}
-        primaryCta={{ to: '/contact/', label: `Book free ${loc.town} consult` }}
+        primaryCta={{ to: '/contact/?plan=essentials#enquiry', label: `Get a free ${loc.town} mockup` }}
         secondaryCta={{ to: '/work/', label: 'See our work' }}
         compact
       />
@@ -106,18 +106,24 @@ export default function LocationPage({ slug }) {
 
           <div className="mt-16">
             <h2 className="text-2xl font-bold mb-6">{loc.town} web design pricing</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {plans.map((p) => (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {subscriptionPlans.map((p) => (
                 <div key={p.name} className="rounded-xl border border-white/10 bg-nebula/60 p-5">
                   <p className="text-sm text-text-secondary">{p.name}</p>
-                  <p className="text-2xl font-bold gradient-text mt-1">{p.price}</p>
+                  <p className="text-2xl font-bold gradient-text mt-1">
+                    {p.price}
+                    <span className="ml-1 text-sm font-medium text-text-secondary">{p.period}</span>
+                  </p>
                 </div>
               ))}
             </div>
+            <p className="mt-3 text-sm text-text-secondary">
+              Prefer to pay once? One-off sites start at {plans[0].price}.
+            </p>
             <Link to="/pricing/" className="mt-4 inline-block text-sm text-cyan hover:underline">
               Full package details →
             </Link>
-            <p className="mt-4 text-sm text-text-secondary">{careDisclosure}</p>
+            <p className="mt-4 text-sm text-text-secondary">{subscriptionDisclosure}</p>
           </div>
 
           <div className="mt-16">
@@ -154,10 +160,10 @@ export default function LocationPage({ slug }) {
               </a>
             </p>
             <Link
-              to="/contact/"
+              to="/contact/?plan=essentials#enquiry"
               className="mt-6 inline-flex rounded-full bg-cyan px-8 py-3 text-sm font-semibold text-void"
             >
-              Book free strategy call
+              Get a free mockup
             </Link>
           </div>
         </div>

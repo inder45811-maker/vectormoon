@@ -114,6 +114,23 @@ export default function Ai() {
             ))}
           </div>
 
+          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:flex md:items-center md:justify-between md:gap-8">
+            <div className="max-w-xl">
+              <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Also available</p>
+              <h2 className="text-2xl font-bold">AI receptionist</h2>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                A separate, priced service that answers calls 24/7, can book the diary, and texts you a summary.
+                From £199 a month, setup from £750. Callers are told it is an assistant, and that the call is recorded.
+              </p>
+            </div>
+            <Link
+              to="/ai-receptionist/"
+              className="mt-6 inline-flex shrink-0 rounded-full border border-electric/60 px-6 py-3 text-sm font-medium text-white transition hover:bg-electric/10 md:mt-0"
+            >
+              See receptionist plans
+            </Link>
+          </div>
+
           <section
             className="relative mt-16 rounded-2xl border border-cyan/40 bg-satellite p-8 shadow-[0_0_50px_rgba(0,198,255,0.12)] md:p-12"
             aria-labelledby="audit-title"
