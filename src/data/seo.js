@@ -40,7 +40,7 @@ export const businessJsonLd = {
   url: `${SITE}/`,
   image: DEFAULT_IMAGE,
   description:
-    'Coventry studio building phone-first websites for UK trades and local businesses, and an AI receptionist that can answer missed calls.',
+    'Coventry studio building phone-first websites for UK trades and local businesses, and MoonLine, an AI receptionist that can answer missed calls.',
   email: 'indi@vectormoon.co.uk',
   telephone: '+447341555160',
   priceRange: 'From £79/month or £799 one-off',
@@ -75,7 +75,7 @@ export const businessJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Website design and AI receptionist',
+    name: 'Website design and MoonLine AI receptionist',
     itemListElement: [...subscriptionPlans, ...plans, ...receptionistPlans].map((p) => ({
       '@type': 'Offer',
       name: p.name,

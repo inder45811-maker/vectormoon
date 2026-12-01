@@ -28,7 +28,7 @@ const features = [
 
 const faqs = [
   {
-    q: 'How much does the AI receptionist cost?',
+    q: 'How much does MoonLine cost?',
     a: 'Starter is £99 a month for 100 minutes, Pro is £149 for 300 minutes, and Plus is £199 for 600 minutes. Founding offer: no setup fee for the first 10 clients, then £1,000 setup. Extra minutes are £0.45, £0.40 or £0.35 depending on the plan. The monthly fee runs for 90 days, then month to month.',
   },
   {
@@ -59,18 +59,18 @@ const faqs = [
 
 export default function AiReceptionist() {
   const seo = pageSeo({
-    title: 'AI Receptionist for UK Trades | From £99 a month — VectorMoon',
+    title: 'MoonLine AI Receptionist | From £99 a month — VectorMoon',
     description:
-      'An AI receptionist for UK trades: answers calls 24/7, books the diary, texts you a summary, and sends a missed-call text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients. Callers are told it is an assistant and that the call is recorded.',
-    path: '/ai-receptionist',
+      'MoonLine by Vector Moon is an AI receptionist for UK trades: it answers calls 24/7, books the diary, texts you a summary, and sends a missed-call text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients. Callers are told it is an assistant and that the call is recorded.',
+    path: '/moonline',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
-          name: 'VectorMoon AI receptionist',
+          name: 'MoonLine by Vector Moon',
           description:
-            'An assistant that answers calls 24/7, books jobs into a calendar, texts a summary after every call, and can send a missed-call text-back. Callers are told it is an assistant and that the call is recorded.',
+            'MoonLine by Vector Moon is an assistant that answers calls 24/7, books jobs into a calendar, texts a summary after every call, and can send a missed-call text-back. Callers are told it is an assistant and that the call is recorded.',
           provider: businessJsonLd,
           areaServed: { '@type': 'Country', name: 'United Kingdom' },
           offers: receptionistPlans.map((p) => ({
@@ -97,10 +97,10 @@ export default function AiReceptionist() {
     <>
       <Seo {...seo} />
       <PageHero
-        eyebrow="AI receptionist"
+        eyebrow="MoonLine"
         title="Never miss the call"
         highlight="while you are on the tools."
-        subtitle="An assistant that can answer 24/7, book a job into your calendar, and text you a summary when the call ends. Callers are told they are speaking to an assistant, and that the call is recorded."
+        subtitle="MoonLine by Vector Moon is an assistant that can answer 24/7, book a job into your calendar, and text you a summary when the call ends. Callers are told they are speaking to an assistant, and that the call is recorded."
         primaryCta={{ href: BOOKING_URL, label: 'Book a demo', external: true }}
         secondaryCta={{ to: '/contact/?plan=receptionist-pro#enquiry', label: 'Ask about a plan' }}
         compact

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
@@ -64,7 +64,8 @@ export default function App() {
         <Route path="services" element={<Services />} />
         <Route path="ai" element={<Ai />} />
         <Route path="ai/scorecard" element={<AiScorecard />} />
-        <Route path="ai-receptionist" element={<AiReceptionist />} />
+        <Route path="moonline" element={<AiReceptionist />} />
+        <Route path="ai-receptionist" element={<Navigate to="/moonline/" replace />} />
         {trades.map((tr) => (
           <Route key={tr.slug} path={`web-design-for-${tr.slug}`} element={<TradePage slug={tr.slug} />} />
         ))}

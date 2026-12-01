@@ -166,10 +166,13 @@ export const carePlans = [
 ]
 
 
+export const receptionistBrand = 'MoonLine'
+export const receptionistLockup = 'MoonLine by Vector Moon'
+
 export const receptionistPlans = [
   {
     id: 'receptionist-starter',
-    name: 'AI Receptionist Starter',
+    name: 'MoonLine Starter',
     shortName: 'Starter',
     price: '£99',
     priceValue: 99,
@@ -194,7 +197,7 @@ export const receptionistPlans = [
   },
   {
     id: 'receptionist-pro',
-    name: 'AI Receptionist Pro',
+    name: 'MoonLine Pro',
     shortName: 'Pro',
     price: '£149',
     priceValue: 149,
@@ -216,7 +219,7 @@ export const receptionistPlans = [
   },
   {
     id: 'receptionist-plus',
-    name: 'AI Receptionist Plus',
+    name: 'MoonLine Plus',
     shortName: 'Plus',
     price: '£199',
     priceValue: 199,
@@ -239,7 +242,7 @@ export const receptionistPlans = [
 ]
 
 export const receptionistDisclosure =
-  'Monthly after the first 90 days. Minutes are inbound talk time. Founding offer: no setup fee for the first 10 clients, then £1,000 setup. Every caller is told they are speaking to an assistant, and that the call is recorded.'
+  'MoonLine by Vector Moon. Monthly after the first 90 days. Minutes are inbound talk time. Founding offer: no setup fee for the first 10 clients, then £1,000 setup. Every caller is told they are speaking to an assistant, and that the call is recorded.'
 
 export const subscriptionDisclosure =
   'Nothing upfront. Essentials is £79 a month, Plus is £99 a month. Both have a 12-month minimum term, then roll month to month. The domain is registered in your name. If you would rather pay once, one-off sites still start at £799.'

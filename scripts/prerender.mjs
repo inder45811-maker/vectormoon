@@ -22,7 +22,7 @@ const routes = [
   '/services',
   '/ai',
   '/ai/scorecard',
-  '/ai-receptionist',
+  '/moonline',
   ...trades.map((tr) => `/web-design-for-${tr.slug}`),
   ...locations.map((l) => `/web-design-${l.slug}`),
   '/pricing',

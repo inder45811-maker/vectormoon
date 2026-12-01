@@ -21,7 +21,7 @@ const staticRoutes = [
   { path: '/services/', changefreq: 'monthly', priority: '0.85' },
   { path: '/ai/', changefreq: 'monthly', priority: '0.85' },
   { path: '/ai/scorecard/', changefreq: 'monthly', priority: '0.8' },
-  { path: '/ai-receptionist/', changefreq: 'monthly', priority: '0.9' },
+  { path: '/moonline/', changefreq: 'monthly', priority: '0.9' },
   { path: '/pricing/', changefreq: 'monthly', priority: '0.9' },
   { path: '/contact/', changefreq: 'monthly', priority: '0.85' },
   { path: '/privacy-policy/', changefreq: 'yearly', priority: '0.3' },

@@ -8,7 +8,7 @@ const links = [
   { to: '/work/', label: 'Work' },
   { to: '/services/', label: 'Services' },
   { to: '/ai/', label: 'AI' },
-  { to: '/ai-receptionist/', label: 'AI receptionist' },
+  { to: '/moonline/', label: 'MoonLine AI Receptionist' },
   { to: '/web-design-for-plumbers/', label: 'For trades' },
   { to: '/web-design-coventry/', label: 'Coventry' },
   { to: '/pricing/', label: 'Pricing' },

@@ -32,7 +32,7 @@ export default function Home() {
   const seo = pageSeo({
     title: 'VectorMoon | Websites for UK Trades, from £79 a month',
     description:
-      'Phone-first websites for UK trades and local businesses. Nothing upfront, from £79 a month, and a free mockup before you pay. AI receptionist from £99 a month.',
+      'Phone-first websites for UK trades and local businesses. Nothing upfront, from £79 a month, and a free mockup before you pay. MoonLine AI receptionist from £99 a month.',
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -259,22 +259,22 @@ export default function Home() {
         <div className="mx-auto max-w-[1280px]">
           <div className="rounded-2xl border border-cyan/20 bg-cyan/5 p-8 md:flex md:items-center md:justify-between md:gap-10 md:p-10">
             <div className="max-w-xl">
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">AI receptionist</p>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">MoonLine</p>
               <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
                 Missed the call? <span className="gradient-text">The assistant can pick it up.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                Answers 24/7, can book the diary, texts you a summary, and can send a missed-call
+                MoonLine by Vector Moon answers 24/7, can book the diary, texts you a summary, and can send a missed-call
                 text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients.
                 Callers are told it is an assistant, and that the call is recorded.
               </p>
             </div>
             <div className="mt-6 flex shrink-0 flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row">
               <Link
-                to="/ai-receptionist/"
+                to="/moonline/"
                 className="rounded-full bg-cyan px-6 py-3 text-center text-sm font-semibold text-void shadow-[var(--shadow-glow-cyan)] transition hover:brightness-110"
               >
-                See AI receptionist plans
+                See MoonLine plans
               </Link>
               <a
                 href="https://cal.com/vectormoon/chat"

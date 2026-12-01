@@ -19,7 +19,7 @@ export default function Privacy() {
   const seo = pageSeo({
     title: 'Privacy & Cookie Policy | VectorMoon',
     description:
-      'How VectorMoon handles enquiries, Meta lead ads, the AI receptionist service, and which third-party services the site uses.',
+      'How VectorMoon handles enquiries, Meta lead ads, MoonLine (our AI receptionist), and which third-party services the site uses.',
     path: '/privacy-policy/',
   })
 
@@ -33,15 +33,15 @@ export default function Privacy() {
             This policy explains what personal data VectorMoon collects when you visit{' '}
             <strong className="text-white">vectormoon.co.uk</strong>, send us an enquiry, or fill in a lead form on
             our Facebook or Instagram adverts, which services process it, and the choices you have. It also explains
-            how the AI receptionist service handles calls. We follow the UK GDPR, the Data Protection Act 2018 and
+            how MoonLine, our AI receptionist, handles calls. We follow the UK GDPR, the Data Protection Act 2018 and
             the Privacy and Electronic Communications Regulations (PECR).
           </P>
 
           <H2>1. Who we are</H2>
           <P>
             VectorMoon is a web design studio based in Coventry, West Midlands, working with businesses across the UK.
-            We also provide an AI receptionist and other automation work. We are the controller for personal data we
-            collect about website visitors and enquirers, as described below. For the AI receptionist service, the
+            We also provide MoonLine, an AI receptionist, and other automation work. We are the controller for personal data we
+            collect about website visitors and enquirers, as described below. For the MoonLine service, the
             client business is the controller of caller data and we act as their processor (see section 6). Contact:{' '}
             <a href="mailto:indi@vectormoon.co.uk" className="text-cyan underline">indi@vectormoon.co.uk</a> ·{' '}
             <a href="tel:07341555160" className="text-cyan underline">07341 555160</a>.
@@ -129,11 +129,11 @@ export default function Privacy() {
             </li>
           </UL>
 
-          <H2>6. AI receptionist</H2>
+          <H2>6. MoonLine AI receptionist</H2>
           <P>
-            This is a separate service we provide to client businesses. When someone rings a client who uses it, an
-            AI assistant may answer the call. Callers are told at the start that they are speaking to an assistant,
-            and that the call may be recorded.
+            This is a separate service we provide to client businesses, under the name MoonLine by Vector Moon.
+            When someone rings a client who uses it, an AI assistant may answer the call. Callers are told at the
+            start that they are speaking to an assistant, and that the call may be recorded.
           </P>
           <P>
             Calls may be recorded and transcribed for the client business, so they can see what was said. After the
@@ -172,7 +172,7 @@ export default function Privacy() {
             <li>Client project and billing records: 6 years, for UK tax and accounting rules.</li>
             <li>Google Analytics data: retained for the period set in our GA4 account (maximum 14 months for event-level data).</li>
             <li>
-              AI receptionist recordings, transcripts and summaries: only as needed to provide the service, and as
+              MoonLine recordings, transcripts and summaries: only as needed to provide the service, and as
               agreed with the client business, then deleted or returned.
             </li>
           </UL>
@@ -181,7 +181,7 @@ export default function Privacy() {
           <P>
             You can ask for a copy of your data, or ask us to correct it, delete it, restrict or object to its use, or
             move it to another provider. Where we rely on consent (analytics, ads, chat) you can withdraw it at any time
-            in cookie settings. If your data was collected because you rang a client who uses our AI receptionist,
+            in cookie settings. If your data was collected because you rang a client who uses MoonLine,
             please contact that business first, as they are the controller; we will help them if they ask us to.
             Email{' '}
             <a href="mailto:indi@vectormoon.co.uk" className="text-cyan underline">indi@vectormoon.co.uk</a> and

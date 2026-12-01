@@ -10,7 +10,7 @@ export default function Contact() {
   const seo = pageSeo({
     title: 'Contact VectorMoon | Free Web Design Strategy Call — Coventry',
     description:
-      'Ask for a free website mockup, or book a demo of the AI receptionist. Email indi@vectormoon.co.uk or call 07341 555160.',
+      'Ask for a free website mockup, or book a demo of MoonLine, our AI receptionist. Email indi@vectormoon.co.uk or call 07341 555160.',
     path: '/contact/',
     jsonLd: {
       '@context': 'https://schema.org',

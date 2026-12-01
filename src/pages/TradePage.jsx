@@ -154,10 +154,10 @@ export default function TradePage({ slug }) {
                 Web design in Coventry
               </Link>
               <Link
-                to="/ai-receptionist/"
+                to="/moonline/"
                 className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-sm text-text-secondary transition hover:border-cyan/40 hover:text-cyan"
               >
-                AI receptionist
+                MoonLine AI receptionist
               </Link>
             </div>
           </div>

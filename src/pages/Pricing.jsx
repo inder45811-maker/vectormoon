@@ -10,7 +10,7 @@ export default function Pricing() {
   const seo = pageSeo({
     title: 'Website Design Pricing UK | From £79 a month — VectorMoon',
     description:
-      'Websites for UK trades from £79 a month, nothing upfront, or pay once from £799. AI receptionist from £99 a month. Founding offer: no setup fee for the first 10 clients. Free mockup first.',
+      'Websites for UK trades from £79 a month, nothing upfront, or pay once from £799. MoonLine AI receptionist from £99 a month. Founding offer: no setup fee for the first 10 clients. Free mockup first.',
     path: '/pricing',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ export default function Pricing() {
         eyebrow="Pricing"
         title="Nothing upfront."
         highlight="See the mockup first."
-        subtitle="Pay monthly from £79, or buy a site outright from £799. The domain is registered in your name. An AI receptionist is available from £99 a month."
+        subtitle="Pay monthly from £79, or buy a site outright from £799. The domain is registered in your name. MoonLine, our AI receptionist, is available from £99 a month."
         compact
       />
 
@@ -153,9 +153,9 @@ export default function Pricing() {
       <section className="section-pad pt-4" style={{ background: '#0B1020' }}>
         <div className="mx-auto max-w-[1100px]">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">AI receptionist</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">MoonLine</p>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              An assistant on the phone, <span className="gradient-text">from £99 a month</span>
+              MoonLine by Vector Moon, <span className="gradient-text">from £99 a month</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-text-secondary md:text-base">
               {receptionistDisclosure}
@@ -207,8 +207,8 @@ export default function Pricing() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link to="/ai-receptionist/" className="text-sm font-semibold text-cyan hover:underline">
-              Full AI receptionist details and demo →
+            <Link to="/moonline/" className="text-sm font-semibold text-cyan hover:underline">
+              Full MoonLine details and demo →
             </Link>
           </div>
         </div>
