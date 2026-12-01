@@ -4,7 +4,7 @@
  */
 import { chromium } from 'playwright'
 import { createServer } from 'http'
-import { readFile, writeFile, mkdir, copyFile, stat } from 'fs/promises'
+import { readFile, writeFile, mkdir, copyFile } from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { projects } from '../src/data/projects.js'
@@ -14,6 +14,8 @@ import { trades } from '../src/data/trades.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dist = path.join(__dirname, '..', 'dist')
 const shellPath = path.join(dist, '_spa-shell.html')
+
+const MOONLINE_URL = 'https://vectormoon.co.uk/moonline/'
 
 const routes = [
   '/',
@@ -41,6 +43,7 @@ const MIME = {
   '.xml': 'application/xml',
   '.txt': 'text/plain',
   '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
 }
 
 function contentType(filePath) {
@@ -90,14 +93,20 @@ function keepLast(html, pattern) {
   return html.replace(/<\/head>/i, `${last}</head>`)
 }
 
-const { server, port } = await startStaticServer()
-const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] })
-const base = `http://127.0.0.1:${port}`
+function dedupeHead(html) {
+  html = keepLast(html, /<title>[\s\S]*?<\/title>/gi)
+  html = keepLast(html, /<link[^>]+rel=["']canonical["'][^>]*>/gi)
+  html = keepLast(html, /<meta[^>]+name=["']description["'][^>]*>/gi)
+  html = keepLast(html, /<meta[^>]+name=["']robots["'][^>]*>/gi)
+  html = keepLast(html, /<meta[^>]+property=["']og:title["'][^>]*>/gi)
+  html = keepLast(html, /<meta[^>]+property=["']og:url["'][^>]*>/gi)
+  html = keepLast(html, /<meta[^>]+property=["']og:description["'][^>]*>/gi)
+  return html
+}
 
-for (const route of routes) {
+async function snapshotRoute(browser, base, route) {
   const page = await browser.newPage()
   const url = `${base}${route === '/' ? '/' : route}`
-  console.log('Prerender', route)
   await page.addInitScript(() => {
     window.__VM_PRERENDER__ = true
   })
@@ -116,26 +125,70 @@ for (const route of routes) {
     ).catch(() => console.warn('  homepage hero text wait timed out; continuing'))
   }
   await page.waitForTimeout(300)
-
   let html = await page.content()
-  html = keepLast(html, /<title>[\s\S]*?<\/title>/gi)
-  html = keepLast(html, /<link[^>]+rel=["']canonical["'][^>]*>/gi)
-  html = keepLast(html, /<meta[^>]+name=["']description["'][^>]*>/gi)
-  html = keepLast(html, /<meta[^>]+property=["']og:title["'][^>]*>/gi)
-  html = keepLast(html, /<meta[^>]+property=["']og:url["'][^>]*>/gi)
-  html = keepLast(html, /<meta[^>]+property=["']og:description["'][^>]*>/gi)
+  await page.close()
+  return dedupeHead(html)
+}
 
+async function writeGitHubPagesRedirect({ fromDir, toUrl, title }) {
+  const html = `<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="${toUrl}" />
+    <meta http-equiv="refresh" content="0;url=${toUrl}" />
+    <script>location.replace(${JSON.stringify(toUrl)})</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="${toUrl}">${toUrl}</a>.</p>
+  </body>
+</html>
+`
+  const outDir = path.join(dist, fromDir)
+  await mkdir(outDir, { recursive: true })
+  const outFile = path.join(outDir, 'index.html')
+  await writeFile(outFile, html, 'utf8')
+  console.log('  →', path.relative(dist, outFile), `(redirect to ${toUrl})`)
+}
+
+const { server, port } = await startStaticServer()
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] })
+const base = `http://127.0.0.1:${port}`
+
+for (const route of routes) {
+  console.log('Prerender', route)
+  const html = await snapshotRoute(browser, base, route)
   const outDir = route === '/' ? dist : path.join(dist, route.slice(1))
   await mkdir(outDir, { recursive: true })
   const outFile = route === '/' ? path.join(dist, 'index.html') : path.join(outDir, 'index.html')
   await writeFile(outFile, html, 'utf8')
   console.log('  →', path.relative(dist, outFile))
-  await page.close()
 }
 
-// SPA fallback for unknown client routes on static hosts
-const homeHtml = await readFile(path.join(dist, 'index.html'), 'utf8')
-await writeFile(path.join(dist, '404.html'), homeHtml, 'utf8')
+// Real 404.html for GitHub Pages (unknown paths) — NotFound content, noindex,
+// no homepage canonical, still includes the SPA so client routing can hydrate.
+console.log('Prerender 404')
+let notFoundHtml = await snapshotRoute(browser, base, '/__prerender-404__')
+notFoundHtml = notFoundHtml.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi, '')
+notFoundHtml = notFoundHtml.replace(/<meta[^>]+property=["']og:url["'][^>]*>/gi, '')
+if (!/noindex/i.test(notFoundHtml) || !/Page not found/i.test(notFoundHtml)) {
+  await browser.close()
+  server.close()
+  throw new Error('404 prerender did not produce a noindex Page not found document')
+}
+await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8')
+console.log('  → 404.html')
+
+// Static redirect that works on GitHub Pages (no vercel.json / _redirects support).
+console.log('Write /ai-receptionist/ redirect')
+await writeGitHubPagesRedirect({
+  fromDir: 'ai-receptionist',
+  toUrl: MOONLINE_URL,
+  title: 'MoonLine AI Receptionist | VectorMoon',
+})
 
 await browser.close()
 server.close()
