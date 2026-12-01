@@ -9,6 +9,7 @@ export default function Seo({
   type = 'website',
   image,
   jsonLd,
+  robots = 'index, follow, max-image-preview:large',
   geoRegion = 'GB-COV',
   geoPlacename = 'Coventry',
   googleVerification = import.meta.env.VITE_GSC_VERIFICATION,
@@ -17,8 +18,8 @@ export default function Seo({
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
+      {url ? <link rel="canonical" href={url} /> : null}
+      <meta name="robots" content={robots} />
       <meta name="geo.region" content={geoRegion} />
       <meta name="geo.placename" content={geoPlacename} />
       <meta name="author" content="VectorMoon" />
@@ -29,7 +30,7 @@ export default function Seo({
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="VectorMoon" />
       <meta property="og:locale" content="en_GB" />
-      <meta property="og:url" content={url} />
+      {url ? <meta property="og:url" content={url} /> : null}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       {image ? <meta property="og:image" content={image} /> : null}
