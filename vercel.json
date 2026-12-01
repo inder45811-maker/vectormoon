@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/ai-receptionist", "destination": "/moonline/", "permanent": true },
+    { "source": "/ai-receptionist/", "destination": "/moonline/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/privacy-policy/", "destination": "/privacy-policy/index.html" },

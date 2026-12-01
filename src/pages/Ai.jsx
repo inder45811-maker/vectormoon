@@ -35,7 +35,7 @@ const steps = [
   },
   {
     title: 'Audit',
-    body: 'Two weeks, fixed fee from £1,500. A ranked report and a build plan you can act on.',
+    body: 'Two weeks, free. A ranked report and a build plan you can act on.',
   },
   {
     title: 'Build',
@@ -55,7 +55,7 @@ export default function Ai() {
   const seo = pageSeo({
     title: 'AI Automation for Businesses | VectorMoon',
     description:
-      'AI automation for established businesses: chat, enquiry follow-up, booking, reviews and back-office admin. Fixed-fee AI audit from £1,500.',
+      'AI automation for established businesses: chat, enquiry follow-up, booking, reviews and back-office admin. Free AI audit, then builds quoted separately.',
     path: '/ai',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -66,16 +66,11 @@ export default function Ai() {
       areaServed: { '@type': 'Country', name: 'United Kingdom' },
       offers: {
         '@type': 'Offer',
-        name: 'Fixed-fee AI Audit',
+        name: 'Free AI audit',
         description:
           'Two-week audit: a report of the top five automations ranked by hours and pounds saved, plus a build plan.',
         priceCurrency: 'GBP',
-        price: '1500',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          minPrice: 1500,
-          priceCurrency: 'GBP',
-        },
+        price: '0',
       },
     },
   })
@@ -87,8 +82,8 @@ export default function Ai() {
         eyebrow="AI automation"
         title="AI automation"
         highlight="for businesses."
-        subtitle="We find the repetitive work in your business and automate it. It starts with a fixed-fee audit, then the builds that save the most time and money."
-        primaryCta={{ href: BOOKING_URL, label: 'Book an AI audit', external: true }}
+        subtitle="We find the repetitive work in your business and automate it. It starts with a free audit, then the builds that save the most time and money."
+        primaryCta={{ href: BOOKING_URL, label: 'Book a free AI audit', external: true }}
         secondaryCta={{ to: '/ai/scorecard/', label: 'Take the 90-second scorecard' }}
         compact
       />
@@ -114,16 +109,33 @@ export default function Ai() {
             ))}
           </div>
 
+          <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:flex md:items-center md:justify-between md:gap-8">
+            <div className="max-w-xl">
+              <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Also available</p>
+              <h2 className="text-2xl font-bold">MoonLine AI receptionist</h2>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                MoonLine by Vector Moon answers calls 24/7, can book the diary, and texts you a summary.
+                From £99 a month. Founding offer: no setup fee for the first 10 clients. Callers are told it is an assistant, and that the call is recorded.
+              </p>
+            </div>
+            <Link
+              to="/moonline/"
+              className="mt-6 inline-flex shrink-0 rounded-full border border-electric/60 px-6 py-3 text-sm font-medium text-white transition hover:bg-electric/10 md:mt-0"
+            >
+              See MoonLine plans
+            </Link>
+          </div>
+
           <section
             className="relative mt-16 rounded-2xl border border-cyan/40 bg-satellite p-8 shadow-[0_0_50px_rgba(0,198,255,0.12)] md:p-12"
             aria-labelledby="audit-title"
           >
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Fixed-fee AI Audit</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Free AI audit</p>
             <h2 id="audit-title" className="text-3xl font-bold tracking-tight md:text-4xl">
               Two weeks. A clear plan.
             </h2>
             <p className="mt-5 text-4xl font-bold gradient-text md:text-5xl">
-              From £1,500
+              Free
               <span className="ml-2 text-sm font-medium text-text-secondary">· 2 weeks</span>
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-text-secondary md:text-base">
@@ -149,7 +161,7 @@ export default function Ai() {
                 rel="noopener"
                 className="rounded-full bg-cyan px-8 py-3.5 text-center text-sm font-semibold text-void shadow-[var(--shadow-glow-cyan)] transition hover:brightness-110"
               >
-                Book an AI audit
+                Book a free AI audit
               </a>
               <Link
                 to="/ai/scorecard/"
@@ -159,7 +171,7 @@ export default function Ai() {
               </Link>
             </div>
             <p className="mt-5 text-xs text-text-secondary">
-              The audit fee is fixed. Builds are quoted separately once you have the report, and you choose what to go
+              The audit is free. Builds are quoted separately once you have the report, and you choose what to go
               ahead with.
             </p>
           </section>

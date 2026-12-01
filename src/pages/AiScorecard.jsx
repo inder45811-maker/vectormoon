@@ -112,7 +112,7 @@ const RECIPES = [
 ]
 
 const FALLBACKS = [
-  { title: 'A focused audit', body: 'A two-week, fixed-fee audit would rank the remaining work by hours and pounds saved, then give you a build plan.' },
+  { title: 'A focused audit', body: 'A two-week free audit would rank the remaining work by hours and pounds saved, then give you a build plan.' },
   { title: 'Start with one workflow', body: 'Pick a single, visible process — usually enquiries or invoicing — and automate that before touching the rest.' },
   { title: 'Keep what already works', body: 'You already have some of this in place. An audit would find the gaps rather than replacing tools that the team uses.' },
 ]
@@ -127,7 +127,7 @@ function bandFor(score) {
   if (score >= 12) {
     return {
       name: 'Ready to automate',
-      copy: 'There are clear, specific gaps. A fixed-fee audit would rank the work by hours and cost saved, then give you a build plan.',
+      copy: 'There are clear, specific gaps. A free audit would rank the work by hours and cost saved, then give you a build plan.',
     }
   }
   return {
@@ -265,7 +265,7 @@ export default function AiScorecard() {
         title="How ready is your business"
         highlight="for AI?"
         subtitle="Eight short questions. You get a score, three tailored recommendations, and the option to send the results to us. Nothing is stored on this page."
-        secondaryCta={{ href: BOOKING_URL, label: 'Book an AI audit', external: true }}
+        secondaryCta={{ href: BOOKING_URL, label: 'Book a free AI audit', external: true }}
         compact
       />
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { trackLead } from '../utils/analytics'
-import { plans, findPlan, formatGBP } from '../data/pricing'
+import { subscriptionPlans, plans, receptionistPlans, findPlan, formatGBP } from '../data/pricing'
 
 const CONTACT_EMAIL = 'indi@vectormoon.co.uk'
 const CONTACT_PHONE = '07341555160'
@@ -9,7 +9,15 @@ const CONTACT_PHONE_DISPLAY = '07341 555160'
 const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 
 const PACKAGE_OPTIONS = [
-  ...plans.map((p) => ({ value: p.id, label: `${p.name} (${p.price})` })),
+  ...subscriptionPlans.map((p) => ({
+    value: p.id,
+    label: `${p.name} (${p.price}${p.period})`,
+  })),
+  ...plans.map((p) => ({ value: p.id, label: `${p.name} (${p.price} one-off)` })),
+  ...receptionistPlans.map((p) => ({
+    value: p.id,
+    label: `${p.name} (${p.price}${p.period})`,
+  })),
   { value: 'care', label: 'Care plan for an existing site' },
   { value: 'unsure', label: 'Not sure yet' },
 ]

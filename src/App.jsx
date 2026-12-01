@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
@@ -14,6 +14,9 @@ import NotFound from './pages/NotFound'
 import Privacy from './pages/Privacy'
 import Ai from './pages/Ai'
 import AiScorecard from './pages/AiScorecard'
+import AiReceptionist from './pages/AiReceptionist'
+import TradePage from './pages/TradePage'
+import { trades } from './data/trades'
 import { initGA, installContactClickTracking } from './utils/analytics'
 import { applyStoredConsent, CONSENT_EVENT } from './utils/consent'
 import { usePageTracking } from './hooks/usePageTracking'
@@ -61,6 +64,11 @@ export default function App() {
         <Route path="services" element={<Services />} />
         <Route path="ai" element={<Ai />} />
         <Route path="ai/scorecard" element={<AiScorecard />} />
+        <Route path="moonline" element={<AiReceptionist />} />
+        <Route path="ai-receptionist" element={<Navigate to="/moonline/" replace />} />
+        {trades.map((tr) => (
+          <Route key={tr.slug} path={`web-design-for-${tr.slug}`} element={<TradePage slug={tr.slug} />} />
+        ))}
         {locations.map((l) => (
           <Route key={l.slug} path={`web-design-${l.slug}`} element={<LocationPage slug={l.slug} />} />
         ))}

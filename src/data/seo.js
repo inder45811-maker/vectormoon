@@ -1,5 +1,5 @@
 import { locations } from './locations'
-import { plans } from './pricing'
+import { subscriptionPlans, plans, receptionistPlans } from './pricing'
 
 const SITE = 'https://vectormoon.co.uk'
 const DEFAULT_IMAGE = `${SITE}/og-image.png`
@@ -40,10 +40,10 @@ export const businessJsonLd = {
   url: `${SITE}/`,
   image: DEFAULT_IMAGE,
   description:
-    'High-end web design studio in Coventry building modern, high-converting websites for UK local businesses.',
+    'Coventry studio building phone-first websites for UK trades and local businesses, and MoonLine, an AI receptionist that can answer missed calls.',
   email: 'indi@vectormoon.co.uk',
   telephone: '+447341555160',
-  priceRange: `${plans[0].price}–${plans[plans.length - 1].price}`,
+  priceRange: 'From £79/month or £799 one-off',
   currenciesAccepted: 'GBP',
   areaServed: [
     ...locations.map((l) => ({ '@type': 'City', name: l.town })),
@@ -75,12 +75,12 @@ export const businessJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Website design packages',
-    itemListElement: plans.map((p) => ({
+    name: 'Website design and MoonLine AI receptionist',
+    itemListElement: [...subscriptionPlans, ...plans, ...receptionistPlans].map((p) => ({
       '@type': 'Offer',
       name: p.name,
-      description: `${p.blurb}. Typical delivery ${p.delivery}.`,
-      itemOffered: { '@type': 'Service', name: `${p.name} website` },
+      description: p.blurb,
+      itemOffered: { '@type': 'Service', name: p.name },
       priceCurrency: 'GBP',
       price: String(p.priceValue),
       ...(p.priceFrom

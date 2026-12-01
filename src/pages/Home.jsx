@@ -14,7 +14,7 @@ import BenchmarkTerminal from '../components/ui/BenchmarkTerminal'
 import DeviceLab from '../components/ui/DeviceLab'
 import ProcessFlightPlan from '../components/ui/ProcessFlightPlan'
 import { projects } from '../data/projects'
-import { plans, careDisclosure } from '../data/pricing'
+import { subscriptionPlans, plans, subscriptionDisclosure, receptionistPlans } from '../data/pricing'
 import { businessJsonLd, pageSeo } from '../data/seo'
 import { playHapticClick } from '../utils/audio'
 
@@ -30,9 +30,9 @@ export default function Home() {
   }
 
   const seo = pageSeo({
-    title: 'VectorMoon | High-End Web Design Coventry & West Midlands',
+    title: 'VectorMoon | Websites for UK Trades, from £79 a month',
     description:
-      'VectorMoon is a Coventry web design studio building modern, high-converting websites for UK local businesses. Fixed-price packages from £799. Free strategy call.',
+      'Phone-first websites for UK trades and local businesses. Nothing upfront, from £79 a month, and a free mockup before you pay. MoonLine AI receptionist from £99 a month.',
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -92,18 +92,18 @@ export default function Home() {
 
             {/* Subtitle */}
             <p className="mt-6 max-w-[520px] text-base leading-relaxed text-text-secondary md:text-lg">
-              Bespoke digital architecture for UK businesses ready to outrank template mills.
-              Precision engineered for Google, AI search citations, and humans who buy.
+              Phone-first websites for plumbers, electricians, builders and other local firms.
+              Nothing upfront: £79 or £99 a month, and a free mockup of your site before you pay a penny.
             </p>
 
             {/* Magnetic CTA Buttons */}
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
               <MagneticButton strength={18}>
                 <Link
-                  to="/contact/#enquiry"
+                  to="/contact/?plan=essentials#enquiry"
                   className="inline-block w-full sm:w-auto rounded-full bg-cyan px-9 py-4 text-center text-sm font-semibold text-void shadow-[0_0_30px_rgba(0,198,255,0.45)] transition-all hover:brightness-110 hover:shadow-[0_0_45px_rgba(0,198,255,0.7)]"
                 >
-                  Book a Free Strategy Call
+                  Get a free mockup
                 </Link>
               </MagneticButton>
               <MagneticButton strength={18}>
@@ -120,17 +120,18 @@ export default function Home() {
             <div className="mt-11 flex flex-wrap items-center gap-7 text-xs uppercase tracking-[0.16em] text-text-secondary">
               <div className="flex items-center gap-2">
                 <span className="text-cyan font-mono text-[11px]">FROM</span>
-                <Counter to={plans[0].priceValue} prefix="£" className="text-base font-bold text-white font-mono" />
+                <Counter to={subscriptionPlans[0].priceValue} prefix="£" className="text-base font-bold text-white font-mono" />
+                <span className="text-base font-bold text-white font-mono">/MO</span>
               </div>
               <span className="text-white/20">|</span>
               <div className="flex items-center gap-2">
-                <span className="text-cyan font-mono text-[11px]">DELIVERY</span>
-                <span className="text-base font-bold text-white font-mono">{plans[0].delivery.toUpperCase()}</span>
+                <span className="text-cyan font-mono text-[11px]">UPFRONT</span>
+                <span className="text-base font-bold text-white font-mono">£0</span>
               </div>
               <span className="text-white/20">|</span>
               <div className="flex items-center gap-2">
-                <span className="text-cyan font-mono text-[11px]">PRICE</span>
-                <span className="text-base font-bold text-white font-mono">FIXED UP FRONT</span>
+                <span className="text-cyan font-mono text-[11px]">MOCKUP</span>
+                <span className="text-base font-bold text-white font-mono">FREE</span>
               </div>
             </div>
           </div>
@@ -229,7 +230,7 @@ export default function Home() {
                 Cut the repetitive work. <span className="gradient-text">Start with a 90-second scorecard.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                Chat, enquiry follow-up, booking, reviews and back-office admin. A fixed-fee audit from £1,500 ranks the work worth doing.
+                Chat, enquiry follow-up, booking, reviews and back-office admin. A free audit ranks the work worth doing. Builds are quoted separately.
               </p>
             </div>
             <div className="mt-6 flex shrink-0 flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row">
@@ -250,6 +251,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* AI RECEPTIONIST */}
+      <section
+        className="relative border-t border-white/5 px-6 py-16 md:py-20"
+        style={{ background: '#080E1C' }}
+      >
+        <div className="mx-auto max-w-[1280px]">
+          <div className="rounded-2xl border border-cyan/20 bg-cyan/5 p-8 md:flex md:items-center md:justify-between md:gap-10 md:p-10">
+            <div className="max-w-xl">
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">MoonLine</p>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Missed the call? <span className="gradient-text">The assistant can pick it up.</span>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                MoonLine by Vector Moon answers 24/7, can book the diary, texts you a summary, and can send a missed-call
+                text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients.
+                Callers are told it is an assistant, and that the call is recorded.
+              </p>
+            </div>
+            <div className="mt-6 flex shrink-0 flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row">
+              <Link
+                to="/moonline/"
+                className="rounded-full bg-cyan px-6 py-3 text-center text-sm font-semibold text-void shadow-[var(--shadow-glow-cyan)] transition hover:brightness-110"
+              >
+                See MoonLine plans
+              </Link>
+              <a
+                href="https://cal.com/vectormoon/chat"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-electric/50 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-electric/10"
+              >
+                Book a demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4-STAGE AEROSPACE SPRINT FLIGHT PLAN */}
       <section className="section-pad relative border-t border-white/5" style={{ background: '#070B16' }}>
         <ProcessFlightPlan />
@@ -265,10 +304,10 @@ export default function Home() {
           <div className="text-center mb-10">
             <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Investment &amp; ROI</p>
             <h2 className="mb-4 text-3xl font-bold md:text-5xl">
-              Transparent packages. <span className="gradient-text">Zero agency bloat.</span>
+              Nothing upfront. <span className="gradient-text">See it before you pay.</span>
             </h2>
             <p className="mx-auto max-w-lg text-text-secondary text-sm md:text-base">
-              Configure your exact deliverables scope, or simulate your projected revenue return.
+              Pay monthly from £79, or buy a site outright from £799. Use the tools below if you want a custom scope.
             </p>
 
             {/* Interactive Calculator Mode Switcher */}
@@ -303,9 +342,12 @@ export default function Home() {
             {calculatorTab === 'scope' ? <ScopeCalculator /> : <RoiCalculator />}
           </div>
 
-          {/* Fixed Package Reference Cards */}
-          <div className="grid gap-6 md:grid-cols-3 text-left">
-            {plans.map((plan, idx) => (
+          <div className="mb-8 text-center">
+            <h3 className="text-xl font-bold">Pay monthly, nothing upfront</h3>
+            <p className="mt-2 text-sm text-text-secondary">A free mockup first. The domain is registered in your name.</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 text-left max-w-3xl mx-auto">
+            {subscriptionPlans.map((plan, idx) => (
               <motion.div
                 key={plan.name}
                 initial={{ opacity: 0, y: 24 }}
@@ -327,12 +369,35 @@ export default function Home() {
                   </span>
                 )}
                 <h3 className="text-xl font-bold">{plan.name}</h3>
+                <p className="mt-1 text-3xl font-bold gradient-text">
+                  {plan.price}
+                  <span className="ml-1 text-sm font-medium text-text-secondary">{plan.period}</span>
+                </p>
+                <p className="mt-2 text-xs text-text-secondary">{plan.blurb}</p>
+              </motion.div>
+            ))}
+          </div>
+          <p className="mt-9 text-sm text-text-secondary text-center">{subscriptionDisclosure}</p>
+          <div className="mt-12 text-center">
+            <h3 className="text-lg font-bold">Prefer to pay once?</h3>
+            <p className="mt-2 text-sm text-text-secondary">One-off sites still start at {plans[0].price}.</p>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-3 text-left">
+            {plans.map((plan, idx) => (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.12 }}
+                className="relative flex flex-col rounded-2xl border border-white/10 bg-nebula/80 p-8"
+              >
+                <h3 className="text-xl font-bold">{plan.name}</h3>
                 <p className="mt-1 text-3xl font-bold gradient-text">{plan.price}</p>
                 <p className="mt-2 text-xs text-text-secondary">{plan.blurb}</p>
               </motion.div>
             ))}
           </div>
-          <p className="mt-9 text-sm text-text-secondary text-center">{careDisclosure}</p>
           <div className="mt-7 flex justify-center">
             <MagneticButton strength={16}>
               <Link
@@ -361,15 +426,15 @@ export default function Home() {
           Ready to <span className="gradient-text-purple">launch?</span>
         </h2>
         <p className="mx-auto mt-5 max-w-md text-text-secondary text-base">
-          Free 15-minute call. Proposal within 24 hours. Coventry &amp; UK-wide.
+          Free mockup, no obligation. Nothing to pay unless you want it live. Coventry and UK-wide.
         </p>
         <div className="mt-9 flex justify-center">
           <MagneticButton strength={22}>
             <Link
-              to="/contact/#enquiry"
+              to="/contact/?plan=essentials#enquiry"
               className="inline-flex rounded-full bg-cyan px-11 py-4 text-sm font-semibold text-void shadow-[0_0_30px_rgba(0,198,255,0.6)] transition-all hover:brightness-110 hover:shadow-[0_0_45px_rgba(0,198,255,0.85)]"
             >
-              Book Your Free Call
+              Get a free mockup
             </Link>
           </MagneticButton>
         </div>

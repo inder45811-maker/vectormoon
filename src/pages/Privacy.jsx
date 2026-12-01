@@ -19,27 +19,30 @@ export default function Privacy() {
   const seo = pageSeo({
     title: 'Privacy & Cookie Policy | VectorMoon',
     description:
-      'How VectorMoon handles enquiries and which third-party services the site uses: Google Analytics 4, Google Ads, Tidio live chat and FormSubmit.',
+      'How VectorMoon handles enquiries, Meta lead ads, MoonLine (our AI receptionist), and which third-party services the site uses.',
     path: '/privacy-policy/',
   })
 
   return (
     <>
       <Seo {...seo} />
-      <PageHero eyebrow="Privacy" title="Privacy &" highlight="cookie policy." subtitle="Effective date: 20 October 2026" compact />
+      <PageHero eyebrow="Privacy" title="Privacy &" highlight="cookie policy." subtitle="Effective date: 1 December 2026" compact />
       <section className="section-pad pt-2" style={{ background: '#0B1020' }}>
         <article className="mx-auto max-w-[760px] px-5">
           <P>
             This policy explains what personal data VectorMoon collects when you visit{' '}
-            <strong className="text-white">vectormoon.co.uk</strong> or send us an enquiry, which services process it,
-            and the choices you have. We follow the UK GDPR, the Data Protection Act 2018 and the Privacy and
-            Electronic Communications Regulations (PECR).
+            <strong className="text-white">vectormoon.co.uk</strong>, send us an enquiry, or fill in a lead form on
+            our Facebook or Instagram adverts, which services process it, and the choices you have. It also explains
+            how MoonLine, our AI receptionist, handles calls. We follow the UK GDPR, the Data Protection Act 2018 and
+            the Privacy and Electronic Communications Regulations (PECR).
           </P>
 
           <H2>1. Who we are</H2>
           <P>
             VectorMoon is a web design studio based in Coventry, West Midlands, working with businesses across the UK.
-            We are the controller for the personal data described here. Contact:{' '}
+            We also provide MoonLine, an AI receptionist, and other automation work. We are the controller for personal data we
+            collect about website visitors and enquirers, as described below. For the MoonLine service, the
+            client business is the controller of caller data and we act as their processor (see section 6). Contact:{' '}
             <a href="mailto:indi@vectormoon.co.uk" className="text-cyan underline">indi@vectormoon.co.uk</a> ·{' '}
             <a href="tel:07341555160" className="text-cyan underline">07341 555160</a>.
           </P>
@@ -58,7 +61,28 @@ export default function Privacy() {
             Our email is hosted by Google Workspace.
           </P>
 
-          <H2>3. Cookies and similar technologies</H2>
+          <H2>3. Leads from Meta (Facebook and Instagram)</H2>
+          <P>
+            If you submit a lead form on one of our Facebook or Instagram adverts (an Instant Form), we receive the
+            answers you give. That is typically your name, email address, phone number, and answers about your
+            business and trade.
+          </P>
+          <P>
+            We use this only to reply to your enquiry and, if you want to go further, to arrange a mockup or a demo.
+            Lawful basis: steps taken at your request before entering into a contract, and our legitimate interest in
+            answering enquiries from people who asked us to get in touch.
+          </P>
+          <P>
+            The source of this data is <strong className="text-white">Meta Platforms Ireland Limited</strong>, which
+            also acts as a processor when it collects the form and passes the lead to us. See{' '}
+            <A href="https://www.facebook.com/privacy/policy/">Meta&apos;s privacy policy</A>.
+          </P>
+          <P>
+            Leads that do not become projects are kept for up to 24 months, then deleted, in line with other
+            enquiries (see section 8).
+          </P>
+
+          <H2>4. Cookies and similar technologies</H2>
           <P>
             Nothing non-essential loads until you choose. On your first visit we ask whether you accept cookies for
             the services below. Your choice is saved in your browser&apos;s local storage (key{' '}
@@ -97,7 +121,7 @@ export default function Privacy() {
             <A href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</A>.
           </P>
 
-          <H2>4. Other services that see technical data</H2>
+          <H2>5. Other services that see technical data</H2>
           <UL>
             <li>
               <strong className="text-white">Hosting:</strong> the site is hosted on GitHub Pages (GitHub, Inc.), which
@@ -105,40 +129,73 @@ export default function Privacy() {
             </li>
           </UL>
 
-          <H2>5. Sharing and international transfers</H2>
+          <H2>6. MoonLine AI receptionist</H2>
+          <P>
+            This is a separate service we provide to client businesses, under the name MoonLine by Vector Moon.
+            When someone rings a client who uses it, an AI assistant may answer the call. Callers are told at the
+            start that they are speaking to an assistant, and that the call may be recorded.
+          </P>
+          <P>
+            Calls may be recorded and transcribed for the client business, so they can see what was said. After the
+            call we send the client a short summary by text message and/or email: who rang, their number, what they
+            want, and whether a job was booked or a message was left. If a call is missed, the caller may get a short
+            service text with a way to reach the business.
+          </P>
+          <P>
+            The client business is the controller of this personal data. VectorMoon acts as their processor: we only
+            use the recordings, transcripts and summaries to provide the service, as the client instructs us to.
+          </P>
+          <P>
+            To run the service we use our voice AI and telephony providers, which process the audio, transcripts and
+            the phone numbers involved, and may send the text messages. Some of those providers may be outside the UK
+            (see section 7).
+          </P>
+          <P>
+            We keep recordings, transcripts and summaries only as needed to provide the service, and as agreed with
+            the client, then delete or return them when the service ends or the client asks us to.
+          </P>
+
+          <H2>7. Sharing and international transfers</H2>
           <P>
             We don&apos;t sell personal data and we don&apos;t send marketing emails unless you ask us to stay in touch.
             The providers above act as processors or independent controllers for their own services. Some of them
-            (Google, GitHub, Tidio, FormSubmit) may process data outside the UK. Where they do, they rely on UK
-            adequacy regulations (including the UK–US data bridge where the provider is certified) or the UK
-            International Data Transfer Addendum / standard contractual clauses. We may also share data with our
-            accountant or legal advisers where the law requires it.
+            (Google, GitHub, Tidio, FormSubmit, Meta Platforms Ireland, and our voice AI and telephony providers) may
+            process data outside the UK. Where they do, they rely on UK adequacy regulations (including the UK–US data
+            bridge where the provider is certified) or the UK International Data Transfer Addendum / standard
+            contractual clauses. We may also share data with our accountant or legal advisers where the law requires
+            it.
           </P>
 
-          <H2>6. How long we keep data</H2>
+          <H2>8. How long we keep data</H2>
           <UL>
-            <li>Enquiries that don&apos;t become projects: up to 24 months, then deleted.</li>
+            <li>Enquiries that don&apos;t become projects, including Meta lead-form enquiries: up to 24 months, then deleted.</li>
             <li>Client project and billing records: 6 years, for UK tax and accounting rules.</li>
             <li>Google Analytics data: retained for the period set in our GA4 account (maximum 14 months for event-level data).</li>
+            <li>
+              MoonLine recordings, transcripts and summaries: only as needed to provide the service, and as
+              agreed with the client business, then deleted or returned.
+            </li>
           </UL>
 
-          <H2>7. Your rights</H2>
+          <H2>9. Your rights</H2>
           <P>
             You can ask for a copy of your data, or ask us to correct it, delete it, restrict or object to its use, or
             move it to another provider. Where we rely on consent (analytics, ads, chat) you can withdraw it at any time
-            in cookie settings. Email{' '}
+            in cookie settings. If your data was collected because you rang a client who uses MoonLine,
+            please contact that business first, as they are the controller; we will help them if they ask us to.
+            Email{' '}
             <a href="mailto:indi@vectormoon.co.uk" className="text-cyan underline">indi@vectormoon.co.uk</a> and
             we&apos;ll respond within one month. If you&apos;re unhappy with our response you can complain to the{' '}
             <A href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office (ICO)</A>.
           </P>
 
-          <H2>8. Security</H2>
+          <H2>10. Security</H2>
           <P>
             The site is served over HTTPS. Access to our email and business accounts is restricted and protected with
             strong authentication.
           </P>
 
-          <H2>9. Changes</H2>
+          <H2>11. Changes</H2>
           <P>
             If we change how we use data (for example, adding or removing a service above), we&apos;ll update this
             page and its effective date.
