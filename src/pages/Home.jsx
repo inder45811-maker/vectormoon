@@ -32,7 +32,7 @@ export default function Home() {
   const seo = pageSeo({
     title: 'VectorMoon | Websites for UK Trades, from £79 a month',
     description:
-      'Phone-first websites for UK trades and local businesses. Nothing upfront, from £79 a month, and a free mockup before you pay. AI receptionist from £199 a month.',
+      'Phone-first websites for UK trades and local businesses. Nothing upfront, from £79 a month, and a free mockup before you pay. AI receptionist from £99 a month.',
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -230,7 +230,7 @@ export default function Home() {
                 Cut the repetitive work. <span className="gradient-text">Start with a 90-second scorecard.</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                Chat, enquiry follow-up, booking, reviews and back-office admin. A fixed-fee audit from £1,500 ranks the work worth doing.
+                Chat, enquiry follow-up, booking, reviews and back-office admin. A free audit ranks the work worth doing. Builds are quoted separately.
               </p>
             </div>
             <div className="mt-6 flex shrink-0 flex-col gap-3 sm:flex-row md:mt-0 md:flex-col lg:flex-row">
@@ -265,7 +265,7 @@ export default function Home() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
                 Answers 24/7, can book the diary, texts you a summary, and can send a missed-call
-                text-back. From £199 a month, setup from £750.
+                text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients.
                 Callers are told it is an assistant, and that the call is recorded.
               </p>
             </div>

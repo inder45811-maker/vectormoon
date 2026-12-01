@@ -29,7 +29,7 @@ const features = [
 const faqs = [
   {
     q: 'How much does the AI receptionist cost?',
-    a: 'Starter is £199 a month for 100 minutes, Pro is £249 for 300 minutes, and Plus is £349 for 600 minutes. Setup is £995, or £750 if you also have a Vector Moon website. Plus setup is £1,495. Extra minutes are £0.45, £0.40 or £0.35 depending on the plan. The monthly fee runs for 90 days, then month to month.',
+    a: 'Starter is £99 a month for 100 minutes, Pro is £149 for 300 minutes, and Plus is £199 for 600 minutes. Founding offer: no setup fee for the first 10 clients, then £1,000 setup. Extra minutes are £0.45, £0.40 or £0.35 depending on the plan. The monthly fee runs for 90 days, then month to month.',
   },
   {
     q: 'What counts as a minute?',
@@ -59,9 +59,9 @@ const faqs = [
 
 export default function AiReceptionist() {
   const seo = pageSeo({
-    title: 'AI Receptionist for UK Trades | From £199 a month — VectorMoon',
+    title: 'AI Receptionist for UK Trades | From £99 a month — VectorMoon',
     description:
-      'An AI receptionist for UK trades: answers calls 24/7, books the diary, texts you a summary, and sends a missed-call text-back. From £199 a month, setup from £750. Callers are told it is an assistant and that the call is recorded.',
+      'An AI receptionist for UK trades: answers calls 24/7, books the diary, texts you a summary, and sends a missed-call text-back. From £99 a month. Founding offer: no setup fee for the first 10 clients. Callers are told it is an assistant and that the call is recorded.',
     path: '/ai-receptionist',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -126,7 +126,7 @@ export default function AiReceptionist() {
           <div className="mt-20 text-center">
             <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">Plans</p>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              Three monthly plans. <span className="gradient-text">Setup from £750.</span>
+              Three monthly plans. <span className="gradient-text">Founding offer: no setup fee for the first 10 clients.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-text-secondary">
               {receptionistDisclosure}

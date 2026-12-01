@@ -10,7 +10,7 @@ export default function Pricing() {
   const seo = pageSeo({
     title: 'Website Design Pricing UK | From £79 a month — VectorMoon',
     description:
-      'Websites for UK trades from £79 a month, nothing upfront, or pay once from £799. AI receptionist from £199 a month, setup from £750. Free mockup first.',
+      'Websites for UK trades from £79 a month, nothing upfront, or pay once from £799. AI receptionist from £99 a month. Founding offer: no setup fee for the first 10 clients. Free mockup first.',
     path: '/pricing',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ export default function Pricing() {
         eyebrow="Pricing"
         title="Nothing upfront."
         highlight="See the mockup first."
-        subtitle="Pay monthly from £79, or buy a site outright from £799. The domain is registered in your name. An AI receptionist is available from £199 a month."
+        subtitle="Pay monthly from £79, or buy a site outright from £799. The domain is registered in your name. An AI receptionist is available from £99 a month."
         compact
       />
 
@@ -155,7 +155,7 @@ export default function Pricing() {
           <div className="mb-10 text-center">
             <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-cyan">AI receptionist</p>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              An assistant on the phone, <span className="gradient-text">from £199 a month</span>
+              An assistant on the phone, <span className="gradient-text">from £99 a month</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-text-secondary md:text-base">
               {receptionistDisclosure}
